@@ -1,0 +1,552 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #11102b;
+  --bg-surface: #18153d;
+  --bg-elevated: #211c52;
+  --bg-inset: #131131;
+  --accent-violet: #3d2c8d;
+  --accent-purple: #7657ff;
+  --accent-lavender: #b8a7ff;
+  --accent-sunset: #ff8a5b;
+  --accent-coral: #ff5c8a;
+  --accent-cyan: #54d6ff;
+  --text-primary: #f7f5ff;
+}
+
+@theme {
+  --color-midnight: #11102b;
+  --color-violet: #3d2c8d;
+  --color-electric: #7657ff;
+  --color-lavender: #b8a7ff;
+  --color-sunset: #ff8a5b;
+  --color-coral: #ff5c8a;
+  --color-cyan: #54d6ff;
+  --color-warm-white: #f7f5ff;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Original Landing Page Typography Scope (keeps authenticated pages unchanged) */
+.landing-typography {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.landing-typography h1,
+.landing-typography h2,
+.landing-typography h3,
+.landing-typography h4,
+.landing-typography .font-display {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    text-align: start;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #54d6ff;
+    outline-offset: 3px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+    max-width: min(92vw, 42rem);
+    max-height: min(88dvh, 48rem);
+    margin: auto;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(184, 167, 255, 0.22);
+    background: linear-gradient(155deg, rgba(25, 22, 58, 0.96), rgba(17, 16, 43, 0.98));
+    color: #f7f5ff;
+    padding: 0;
+    box-shadow: 0 24px 80px rgba(7, 6, 20, 0.72);
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(10, 9, 28, 0.76);
+    backdrop-filter: blur(8px);
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Authenticated Studio Surfaces */
+.studio-panel {
+  background: linear-gradient(160deg, rgba(26, 23, 68, 0.84) 0%, rgba(19, 17, 50, 0.88) 100%);
+  border: 1px solid rgba(184, 167, 255, 0.17);
+  box-shadow: 0 14px 36px rgba(7, 6, 22, 0.45);
+}
+
+/* Signature Gradient Borders & Surfaces */
+.gradient-border-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(31, 27, 71, 0.84), rgba(17, 16, 43, 0.9));
+  border: 1px solid rgba(184, 167, 255, 0.16);
+  box-shadow: 0 18px 46px rgba(7, 6, 22, 0.5);
+}
+
+.gradient-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(118, 87, 255, 0.5), rgba(255, 92, 138, 0.35), rgba(84, 214, 255, 0.35));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-surface {
+  background: rgba(18, 16, 46, 0.78);
+  border: 1px solid rgba(184, 167, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+/* Original Flow Text Signature Gradient Animation */
+.flow-text {
+  background-image: linear-gradient(
+    115deg,
+    #f7f5ff 0%,
+    #b8a7ff 24%,
+    #7657ff 46%,
+    #ff5c8a 68%,
+    #ff8a5b 84%,
+    #54d6ff 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flow-text-sunset {
+  background-image: linear-gradient(
+    115deg,
+    #f7f5ff 0%,
+    #ff8a5b 35%,
+    #ff5c8a 68%,
+    #b8a7ff 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flow-text-cyan {
+  background-image: linear-gradient(
+    115deg,
+    #f7f5ff 0%,
+    #54d6ff 42%,
+    #7657ff 78%,
+    #b8a7ff 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-text,
+  .flow-text-sunset,
+  .flow-text-cyan {
+    animation: flowGradient 11s ease-in-out infinite alternate;
+  }
+
+  .ambient-orb {
+    animation: orbFloat 18s ease-in-out infinite alternate;
+  }
+
+  .ambient-orb-delayed {
+    animation: orbFloat 22s ease-in-out 3s infinite alternate-reverse;
+  }
+
+  .flow-line {
+    stroke-dasharray: 12 10;
+    animation: dashFlow 18s linear infinite;
+  }
+
+  .flow-pulse-1 {
+    stroke-dasharray: 120 1400;
+    animation: pulseTravel1 9s ease-in-out infinite;
+  }
+
+  .flow-pulse-2 {
+    stroke-dasharray: 100 1400;
+    animation: pulseTravel2 12s ease-in-out 2.5s infinite;
+  }
+
+  .atmosphere-drift-a {
+    animation: atmosphereDriftA 20s ease-in-out infinite alternate;
+  }
+
+  .atmosphere-drift-b {
+    animation: atmosphereDriftB 24s ease-in-out infinite alternate;
+  }
+
+  .atmosphere-coral-drift {
+    animation: atmosphereCoral 22s ease-in-out infinite alternate;
+  }
+
+  .hero-aura-breathe {
+    animation: heroAuraBreathe 14s ease-in-out infinite alternate;
+  }
+
+  .particle-float-a {
+    animation: particleFloatA 16s ease-in-out infinite alternate;
+  }
+
+  .particle-float-b {
+    animation: particleFloatB 20s ease-in-out infinite alternate;
+  }
+
+  .particle-twinkle {
+    animation: particleTwinkle 4.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes flowGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+
+@keyframes pulseTravel1 {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: -1280;
+    opacity: 0;
+  }
+}
+
+@keyframes pulseTravel2 {
+  0% {
+    stroke-dashoffset: -1240;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    stroke-dashoffset: 220;
+    opacity: 0;
+  }
+}
+
+@keyframes atmosphereDriftA {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+
+@keyframes atmosphereDriftB {
+  0% {
+    transform: translate3d(3%, 2%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(0.96);
+  }
+}
+
+@keyframes atmosphereCoral {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(26px, -18px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes heroAuraBreathe {
+  0% {
+    transform: translate3d(-10px, 6px, 0) scale(0.97);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(14px, -10px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes particleFloatA {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(16px, -28px, 0);
+  }
+}
+
+@keyframes particleFloatB {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-18px, -22px, 0);
+  }
+}
+
+@keyframes particleTwinkle {
+  0% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+/* Native CSS Scroll-Driven Sunset Reveal where supported */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes sunsetCardRise {
+      from {
+        opacity: 0.25;
+        transform: translate3d(0, 24px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .sunset-reveal {
+      animation: sunsetCardRise auto linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 42%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunset-reveal,
+  .flow-line,
+  .flow-pulse-1,
+  .flow-pulse-2,
+  .atmosphere-drift-a,
+  .atmosphere-drift-b,
+  .atmosphere-coral-drift,
+  .hero-aura-breathe,
+  .particle-float-a,
+  .particle-float-b,
+  .particle-twinkle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Authenticated Cosmic Starfield & Nebula Animations (GPU transform/opacity only) */
+@media (prefers-reduced-motion: no-preference) {
+  .star-layer-far {
+    animation: starDriftFar 110s linear infinite;
+  }
+
+  .star-layer-mid {
+    animation: starDriftMid 75s linear infinite;
+  }
+
+  .star-layer-near {
+    animation: starDriftNear 50s linear infinite;
+  }
+
+  .star-twinkle-a {
+    animation: starTwinkle 6.5s ease-in-out infinite alternate;
+  }
+
+  .star-twinkle-b {
+    animation: starTwinkle 8.5s ease-in-out 2s infinite alternate;
+  }
+
+  .nebula-cloud-a {
+    animation: nebulaDriftA 34s ease-in-out infinite alternate;
+  }
+
+  .nebula-cloud-b {
+    animation: nebulaDriftB 40s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-layer-far,
+  .star-layer-mid,
+  .star-layer-near,
+  .star-twinkle-a,
+  .star-twinkle-b,
+  .nebula-cloud-a,
+  .nebula-cloud-b {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes starDriftFar {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, -25%, 0);
+  }
+}
+
+@keyframes starDriftMid {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, -35%, 0);
+  }
+}
+
+@keyframes starDriftNear {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, -45%, 0);
+  }
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.98;
+  }
+}
+
+@keyframes nebulaDriftA {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.07);
+  }
+}
+
+@keyframes nebulaDriftB {
+  0% {
+    transform: translate3d(3%, 2%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(0.97);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(17, 16, 43, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 87, 255, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 167, 255, 0.55);
+}
+
+@media (forced-colors: active) {
+  .flow-text,
+  .flow-text-sunset,
+  .flow-text-cyan {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
+  }
+
+  .studio-panel,
+  .gradient-border-card,
+  .glass-surface {
+    border: 1px solid CanvasText;
+  }
+}
